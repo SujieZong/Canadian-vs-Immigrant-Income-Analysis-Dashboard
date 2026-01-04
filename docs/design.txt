@@ -1,0 +1,27 @@
+This project analyzes income data for Canadians and immigrants in Canada, sourced from Statistics Canada. 
+The datasets include demographic attributes such as age, biological gender, region, and income metrics, 
+as well as the admission years of immigrants. The goal is to uncover insights into median income differences 
+between groups in various regions, with matching demographic attributes (age, biological gender), given the 
+selected immigrant admission years and the type of median income difference.
+
+Two datasets are used: 
+Canadian Income Dataset:
+https://www150.statcan.gc.ca/t1/tbl1/en/dtl!downloadDbLoadingData.action?pid=1110023901&latestN=0&startDate=20210101&endDate=20210101&csvLocale=en&selectedMembers=%5B%5B7%2C8%2C13%5D%2C%5B%5D%2C%5B%5D%2C%5B3%5D%2C%5B1%2C5%5D%5D&checkedLevels=0D1%2C0D3%2C1D1%2C1D2%2C1D3%2C2D1%2C2D2%2C3D1
+Canadian Immigrant Income Dataset:
+https://www150.statcan.gc.ca/t1/tbl1/en/dtl!downloadDbLoadingData.action?pid=4310002701&latestN=0&startDate=20210101&endDate=20210101&csvLocale=en&selectedMembers=%5B%5B%5D%2C%5B%5D%2C%5B%5D%2C%5B8%2C9%2C10%2C11%2C12%2C13%5D%2C%5B4%2C5%2C6%2C7%2C8%2C9%2C10%5D%2C%5B1%2C9%2C10%5D%5D&checkedLevels=0D1%2C0D2%2C1D1%2C1D2%2C2D1
+The first contains demographic and income data for Canadians in 2021, while the second includes 
+similar data for immigrants in 2021 along with their admission year. These datasets are structured 
+into two custom classes: the Canadians class, which includes attributes like bio_gender, 
+region, age, median_income, and median_employment_income, and the Immigrants class, 
+which has the same attributes with the addition of admission_year.
+
+The analysis focuses on comparing income metrics between Canadians and immigrants who share the same demographic attributes. 
+Median total income or median employment income is calculated for groups with the same biological gender, age, and region. 
+Differences between these groups are computed and stored in pandas DataFrames, enabling efficient indexing and further manipulation
+for detailed analysis and visualization.
+
+To facilitate insights, the project generates grouped bar chart visualizations. Each chart includes all regions,
+with one set of bars representing the general Canadian median income, another set representing the immigrant 
+median income, and an additional set highlighting the differences between the two groups. 
+Users can interactively filter data by gender, age group, and immigrant admission year,
+as well as select specific metrics (e.g., total income or employment income) for comparison.

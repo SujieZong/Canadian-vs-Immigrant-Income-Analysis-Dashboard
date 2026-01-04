@@ -1,0 +1,16 @@
+sujiezong@sujies-MacBook-Pro final_submit % python3 -m coverage run -m pytest test_canadians.py 
+======================================================================= test session starts =======================================================================
+platform darwin -- Python 3.13.0, pytest-8.3.3, pluggy-1.5.0
+rootdir: /Users/sujiezong/Desktop/NEU/5001_CS_Foundation/Final_Project/final_submit
+collected 12 items                                                                                                                                                
+
+test_canadians.py ............                                                                                                                              [100%]
+
+======================================================================= 12 passed in 0.01s ========================================================================
+sujiezong@sujies-MacBook-Pro final_submit % python3 -m coverage report
+Name                Stmts   Miss  Cover
+---------------------------------------
+canadians.py           28      0   100%
+test_canadians.py      65      0   100%
+---------------------------------------
+TOTAL                  93      0   100%

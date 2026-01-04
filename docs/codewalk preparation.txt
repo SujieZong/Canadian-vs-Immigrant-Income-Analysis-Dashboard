@@ -1,0 +1,33 @@
+The code that imports the data from the .csv files on the web is clearly identified and explained. (10 points)
+The code that cleans the data is clearly explained, where the changes made from the raw data are explained, 
+and how those changes are accomplished in the code is explained. (10 points)
+At least one problem that was encountered in cleaning the data is explained, as well as how that problem was solved in the code. (10 points) 
+The code that stores the data into objects is clearly explained, including the overall flow of control in the code. (10 points)
+The analysis that is performed on the data is clearly explained, the code that performs this analysis is described, 
+and the data structure that the results are saved in is identified and described. (10 points)
+It is explained how this analysis was not possible without combining the two or more data sources. (10 points)
+The input from the user that will be taken from the GUI is explained. If the code is currently functional, 
+that code is identified and walked through; if not, the future code is described. (10 points)
+The data visualization that results from the analysis is described, and the impact that the user input will have on the visualization is described.
+If the code is currently functional, that code is identified and walked through; if not, the future code is described. (10 points)
+The student, to the best of their ability, answers the professor's questions (10 points)
+The code walk is well-paced, clear, and demonstrates the student’s abilities and understanding of the topic (10 points)
+
+
+To begin, the project imports data from two external datasets: one for Canadians’ income data and the other for immigrants’ income data. This is done using the download_csv function, which takes predefined URLs and saves the datasets as CSV files locally. This ensures the data is always up-to-date. The function is robust, with error handling to catch issues such as invalid URLs or file write errors. After downloading, the data is ready for further processing.
+
+Next, the project cleans and transforms the raw data to make it suitable for analysis. This involves using two dedicated functions: clear_canadians_dataframe and clear_immigrants_dataframe. These functions perform essential tasks such as filtering out irrelevant rows (e.g., by ensuring the unit of measurement is “2022 constant dollars”) and restructuring the data into a pivot table. The pivoting process organizes data by demographic attributes such as age group, gender, and region, with income metrics like total and employment income as columns. This transformation makes the datasets comparable and ready for analysis.
+
+One challenge encountered during this stage was dealing with inconsistent formats in the raw data. For example, the uom column often contained entries irrelevant to the analysis. This issue was resolved by applying a filtering step to retain only the necessary values. Additionally, the complex column structures of the original datasets were simplified by renaming columns and flattening headers for consistency.
+
+Once cleaned, the data is converted into objects using two custom classes: Canadians and Immigrants. Each class encapsulates key attributes such as age, gender, region, and income metrics. This object-oriented approach makes the data easy to manage and compare programmatically. Lists of these objects are created using helper functions like create_canadians_list and create_immigrants_list, which apply filters to generate subsets of the data based on user input.
+
+With the data prepared, the analysis begins. The primary goal is to compare income metrics—such as total or employment income—between Canadians and immigrants within the same demographic groups. This is achieved using the calculate_median_income_difference_between_canadians_and_immigrants function. The function iterates through lists of Canadians and Immigrants objects, matching those with identical demographic attributes like age, gender, and region. For each match, it calculates the income difference and stores the results in a pandas DataFrame. This allows for efficient data manipulation and visualization.
+
+This analysis would not be possible without combining the two datasets. By merging them, the project enables direct comparisons between Canadians and immigrants across shared demographic attributes. Without this merging step, it would be impossible to identify the relevant groups and calculate income disparities.
+
+The results of the analysis are visualized through a Tkinter-based GUI, which allows users to explore the data interactively. Users can select demographic filters such as age group, gender, and admission year for immigrants. These selections dynamically update the visualizations, which are presented as grouped bar charts. The charts display income metrics for Canadians and immigrants, alongside their differences, across different regions.
+
+For instance, a user might select a specific age group and gender, along with an immigrant admission year, to focus on a specific subset of the population. The GUI processes these inputs and triggers the generation of a new chart that reflects the filtered data. The grouped bars make it easy to compare metrics across demographics and regions at a glance.
+
+In summary, the project flows seamlessly from data ingestion and cleaning to object creation, analysis, and interactive visualization. Each step builds on the previous one, resulting in an intuitive and user-friendly system for exploring income disparities between Canadians and immigrants. Let me know if you’d like a deeper dive into any particular aspect of the workflow!
